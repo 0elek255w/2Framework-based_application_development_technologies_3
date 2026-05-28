@@ -7,7 +7,7 @@ namespace Pr3.ConfigAndSecurity.Tests;
 public sealed class ConfigurationPriorityTests
 {
     [Fact]
-    public void Приоритет_источников_работает_как_заявлено()
+    public void Source_Priority_Works_As_Stated()
     {
         var file = new Dictionary<string, string?>
         {
@@ -37,7 +37,7 @@ public sealed class ConfigurationPriorityTests
     }
 
     [Fact]
-    public void Некорректные_настройки_даёт_ошибки_проверки()
+    public void Incorrect_Settings_Gives_Validation_Errors()
     {
         var opt = new AppOptions
         {

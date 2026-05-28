@@ -8,7 +8,7 @@ namespace Pr3.ConfigAndSecurity.Tests;
 public sealed class IntegrationSecurityTests
 {
     [Fact]
-    public async Task Доверенный_источник_получает_разрешающий_заголовок()
+    public async Task Trusted_Source_Receives_Allow_Header()
     {
         var factory = CreateFactory(trustedOrigin: "http://localhost:5173", readLimit: 100, writeLimit: 100);
         var client = factory.CreateClient();
@@ -24,7 +24,7 @@ public sealed class IntegrationSecurityTests
     }
 
     [Fact]
-    public async Task Недоверенный_источник_не_получает_разрешающий_заголовок()
+    public async Task Untrusted_source_does_not_receive_permit_header()
     {
         var factory = CreateFactory(trustedOrigin: "http://localhost:5173", readLimit: 100, writeLimit: 100);
         var client = factory.CreateClient();
@@ -39,7 +39,7 @@ public sealed class IntegrationSecurityTests
     }
 
     [Fact]
-    public async Task Ограничитель_частоты_возвращает_429()
+    public async Task Frequency_Limiter_Returns_429()
     {
         var factory = CreateFactory(trustedOrigin: "http://localhost:5173", readLimit: 2, writeLimit: 1);
         var client = factory.CreateClient();
@@ -62,7 +62,7 @@ public sealed class IntegrationSecurityTests
     }
 
     [Fact]
-    public async Task Защитные_заголовки_присутствуют()
+    public async Task Protective_headers_are_present()
     {
         var factory = CreateFactory(trustedOrigin: "http://localhost:5173", readLimit: 100, writeLimit: 100);
         var client = factory.CreateClient();
@@ -85,7 +85,7 @@ public sealed class IntegrationSecurityTests
 
                     var settings = new Dictionary<string, string?>
                     {
-                        ["App:Mode"] = "Учебный",
+                        ["App:Mode"] = "Training",
                         ["App:TrustedOrigins:0"] = trustedOrigin,
                         ["App:RateLimits:ReadPerMinute"] = readLimit.ToString(),
                         ["App:RateLimits:WritePerMinute"] = writeLimit.ToString()

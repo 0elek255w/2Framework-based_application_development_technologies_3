@@ -30,9 +30,9 @@ var errors = AppOptionsValidator.Validate(options);
 if (errors.Count > 0)
 {
     var text = string.Join(Environment.NewLine, errors.Select(e => "- " + e));
-    Console.Error.WriteLine("Запуск остановлен из за некорректных настроек");
+    Console.Error.WriteLine("Launch stopped due to incorrect settings");
     Console.Error.WriteLine(text);
-    throw new InvalidOperationException("Некорректные настройки приложения");
+    throw new InvalidOperationException("Incorrect application settings");
 }
 
 builder.Services.AddSingleton(options);
@@ -55,7 +55,7 @@ builder.Services.AddRateLimiter(limiter =>
     limiter.OnRejected = async (context, token) =>
     {
         context.HttpContext.Response.StatusCode = StatusCodes.Status429TooManyRequests;
-        await context.HttpContext.Response.WriteAsync("Слишком много запросов", token);
+        await context.HttpContext.Response.WriteAsync("Too many requests", token);
     };
 
     limiter.AddPolicy("read", httpContext =>
@@ -106,7 +106,7 @@ app.MapGet("/api/items/by-id/{id:guid}", (Guid id, IItemRepository repo) =>
 {
     var item = repo.GetById(id);
     if (item is null)
-        throw new ArgumentException("Элемент не найден");
+        throw new ArgumentException("Element not found");
 
     return Results.Ok(item);
 })
@@ -115,10 +115,10 @@ app.MapGet("/api/items/by-id/{id:guid}", (Guid id, IItemRepository repo) =>
 app.MapPost("/api/items", (HttpContext ctx, CreateItemRequest request, IItemRepository repo) =>
 {
     if (string.IsNullOrWhiteSpace(request.Name))
-        throw new ArgumentException("Поле name не должно быть пустым");
+        throw new ArgumentException("The name field must not be empty");
 
     if (request.Price < 0)
-        throw new ArgumentException("Поле price не может быть отрицательным");
+        throw new ArgumentException("The price field cannot be negative");
 
     var created = repo.Create(request.Name.Trim(), request.Price);
     var location = $"/api/items/by-id/{created.Id}";

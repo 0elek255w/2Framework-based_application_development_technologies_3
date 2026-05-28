@@ -29,18 +29,18 @@ public sealed class ErrorHandlingMiddleware
         }
         catch (ArgumentException ex)
         {
-            _logger.LogWarning(ex, "Ошибка входных данных. requestId={RequestId}", requestId);
+            _logger.LogWarning(ex, "Input data error. requestId={RequestId}", requestId);
             await WriteError(context, 400, "bad_request", ToClientMessage(ex.Message), requestId);
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Непредвиденная ошибка. requestId={RequestId}", requestId);
-            await WriteError(context, 500, "internal_error", ToClientMessage("Внутренняя ошибка сервера"), requestId);
+            _logger.LogError(ex, "Unexpected error. requestId={RequestId}", requestId);
+            await WriteError(context, 500, "internal_error", ToClientMessage("Internal Server Error"), requestId);
         }
     }
 
     private string ToClientMessage(string msg)
-        => _options.Mode == AppMode.Учебный ? msg : "Ошибка обработки запроса";
+        => _options.Mode == AppMode.Training ? msg : "Error processing request";
 
     private static async Task WriteError(HttpContext context, int statusCode, string code, string message, string requestId)
     {

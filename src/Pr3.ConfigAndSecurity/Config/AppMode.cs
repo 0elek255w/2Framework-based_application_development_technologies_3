@@ -2,6 +2,6 @@
 
 public enum AppMode
 {
-    Учебный,
-    Боевой
+    Training,
+    Combat
 }

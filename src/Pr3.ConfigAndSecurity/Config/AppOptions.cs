@@ -2,7 +2,7 @@
 
 public sealed class AppOptions
 {
-    public AppMode Mode { get; set; } = AppMode.Учебный;
+    public AppMode Mode { get; set; } = AppMode.Training;
 
     public string[] TrustedOrigins { get; set; } = Array.Empty<string>();
 

@@ -7,28 +7,28 @@ public static class AppOptionsValidator
         var errors = new List<string>();
 
         if (options.TrustedOrigins.Length == 0)
-            errors.Add("Список доверенных источников пуст, служба не может быть открыта без ограничений");
+            errors.Add("The trusted sources list is empty, the service cannot be opened without restrictions");
 
         foreach (var origin in options.TrustedOrigins)
         {
             if (!Uri.TryCreate(origin, UriKind.Absolute, out var uri))
             {
-                errors.Add($"Доверенный источник задан неверно, значение {origin}");
+                errors.Add($"The trusted source is specified incorrectly, the value {origin}");
                 continue;
             }
 
             if (uri.Scheme is not ("http" or "https"))
-                errors.Add($"Доверенный источник должен иметь схему http или https, значение {origin}");
+                errors.Add($"The trusted source must have a scheme of http or https, value {origin}");
         }
 
         if (options.RateLimits.ReadPerMinute <= 0)
-            errors.Add("Лимит чтения должен быть больше нуля");
+            errors.Add("The read limit must be greater than zero");
 
         if (options.RateLimits.WritePerMinute <= 0)
-            errors.Add("Лимит записи должен быть больше нуля");
+            errors.Add("The recording limit must be greater than zero");
 
         if (options.RateLimits.WritePerMinute > options.RateLimits.ReadPerMinute)
-            errors.Add("Лимит записи не должен быть выше лимита чтения, иначе защита выглядит случайной");
+            errors.Add("The write limit should not be higher than the read limit, otherwise the protection will appear random");
 
         return errors;
     }
